@@ -92,8 +92,8 @@ the required Part 1 files are present in `/docs` and that `README.md` exists at 
 root.
 
 **Green build screenshot:**
-
-_(insert screenshot of the successful Actions run here)_
+Couldn't start the job becuase of an orgnisation issue, we were told not to worry about it as long as our yml exists. 
+![GitHub actions confirmation](docs/screenshots/ci-cd.png)
 
 ## Video Presentation
 
