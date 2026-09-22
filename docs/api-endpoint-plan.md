@@ -2,6 +2,8 @@
 
 Role legend: **None** = public, **Any** = any authenticated user, **Organiser** / **Participant** = role-restricted.
 
+Note: read-only browsing endpoints (event listings, event detail, categories, published results) are intentionally public (None) so anyone can view upcoming events before registering. All write operations and personal (/me) routes require authentication.
+
 ## Authentication
 
 | HTTP Method | Route | Description | Role Required | Request Body | Expected Response |
