@@ -54,3 +54,24 @@ CREATE TABLE Categories (
     DistanceKm      DECIMAL(6,2) NULL
 );
 GO
+
+CREATE TABLE Enrolments (
+    EnrolmentId     INT IDENTITY(1,1) PRIMARY KEY,
+    ParticipantId   INT NOT NULL FOREIGN KEY REFERENCES Users(UserId),
+    EventId         INT NOT NULL FOREIGN KEY REFERENCES Events(EventId),
+    CategoryId      INT NOT NULL FOREIGN KEY REFERENCES Categories(CategoryId),
+    EnrolmentDate   DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    Status          NVARCHAR(20) NOT NULL DEFAULT 'Confirmed' CHECK (Status IN ('Pending', 'Confirmed', 'Cancelled')),
+    CONSTRAINT UQ_Participant_Event UNIQUE (ParticipantId, EventId)
+);
+GO
+
+CREATE TABLE Results (
+    ResultId        INT IDENTITY(1,1) PRIMARY KEY,
+    EnrolmentId     INT NOT NULL UNIQUE FOREIGN KEY REFERENCES Enrolments(EnrolmentId),
+    FinishTime      TIME NOT NULL,
+    FinishPosition  INT NOT NULL,
+    TotalFinishers  INT NOT NULL,
+    CapturedDate    DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
+);
+GO
