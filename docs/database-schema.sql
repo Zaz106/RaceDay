@@ -75,3 +75,17 @@ CREATE TABLE Results (
     CapturedDate    DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
 );
 GO
+
+/* Seed Data */
+INSERT INTO EventTypes (Name) VALUES ('Run'), ('Walk'), ('Cycle');
+GO
+
+-- Password hashes below are placeholders (SHA256 of 'Password123!'),
+-- will be replacted with real Identity hashes once auth is built in Part 2.
+INSERT INTO Users (FirstName, LastName, Email, PasswordHash, Role, PhoneNumber)
+VALUES
+    ('Themba', 'Nkosi', 'themba.nkosi@raceday.co.za', 'PLACEHOLDER_HASH_1', 'Organiser', '0821234567'),
+    ('Anja', 'van der Merwe', 'anja.vdm@raceday.co.za', 'PLACEHOLDER_HASH_2', 'Organiser', '0839876543'),
+    ('Sipho', 'Dlamini', 'sipho.dlamini@gmail.com', 'PLACEHOLDER_HASH_3', 'Participant', '0731122334'),
+    ('Kayla', 'Botha', 'kayla.botha@gmail.com', 'PLACEHOLDER_HASH_4', 'Participant', '0645566778');
+GO
