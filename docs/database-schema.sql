@@ -89,3 +89,19 @@ VALUES
     ('Sipho', 'Dlamini', 'sipho.dlamini@gmail.com', 'PLACEHOLDER_HASH_3', 'Participant', '0731122334'),
     ('Kayla', 'Botha', 'kayla.botha@gmail.com', 'PLACEHOLDER_HASH_4', 'Participant', '0645566778');
 GO
+
+INSERT INTO Events (OrganiserId, EventTypeId, Name, Description, EventDate, Location, DistanceKm)
+VALUES
+    (1, 1, 'Joburg City Marathon', 'Annual road marathon through the Johannesburg CBD.', '2026-11-15 06:00', 'Johannesburg, Gauteng', 42.2),
+    (1, 3, 'Highveld Cycle Classic', 'Scenic cycling route across the Highveld.', '2026-10-04 07:00', 'Benoni, Gauteng', 94.7),
+    (2, 2, 'Durban Beachfront Fun Walk', 'Community charity walk along the Durban promenade.', '2026-09-27 07:30', 'Durban, KwaZulu-Natal', 5.0);
+GO
+
+INSERT INTO Categories (EventId, Name, MinAge, MaxAge, DistanceKm)
+VALUES
+    (1, 'Open', 18, 99, 42.2),
+    (1, 'Under 20', 15, 19, 42.2),
+    (2, '94km Race', 18, 99, 94.7),
+    (2, '47km Half Route', 18, 99, 47.0),
+    (3, 'Family Walk', 0, 99, 5.0);
+GO
