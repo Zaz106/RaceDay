@@ -1,0 +1,57 @@
+﻿name: Validate Part 1 Documentation
+
+on:
+  push:
+    branches: [ main, part1, part-1 ]
+  pull_request:
+    branches: [ main, part1, part-1 ]
+
+jobs:
+  validate-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check /docs folder exists
+        run: |
+          if [ ! -d "docs" ]; then
+            echo "::error::/docs folder is missing"
+            exit 1
+          fi
+          echo "/docs folder found."
+
+      - name: Check ERD file exists (PNG or PDF)
+        run: |
+          if ! ls docs/*.png docs/*.pdf 2>/dev/null | grep -qi erd; then
+            echo "::error::No ERD file (erd.png / erd.pdf) found in /docs"
+            exit 1
+          fi
+          echo "ERD file found."
+
+      - name: Check API endpoint plan exists (MD or PDF)
+        run: |
+          if ! ls docs/*endpoint* 2>/dev/null | grep -qiE '\.(md|pdf)$'; then
+            echo "::error::No API endpoint plan file found in /docs"
+            exit 1
+          fi
+          echo "API endpoint plan found."
+
+      - name: Check SQL script exists
+        run: |
+          if ! ls docs/*.sql 2>/dev/null | grep -q .; then
+            echo "::error::No .sql script found in /docs"
+            exit 1
+          fi
+          echo "SQL script found."
+
+      - name: Check README exists
+        run: |
+          if [ ! -f "README.md" ]; then
+            echo "::error::README.md is missing from repository root"
+            exit 1
+          fi
+          echo "README.md found."
+
+      - name: All checks passed
+        run: echo "Repository structure for Part 1 is valid."
