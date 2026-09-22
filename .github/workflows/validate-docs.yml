@@ -23,8 +23,8 @@ jobs:
 
       - name: Check ERD file exists (PNG or PDF)
         run: |
-          if ! ls docs/*.png docs/*.pdf 2>/dev/null | grep -qi erd; then
-            echo "::error::No ERD file (erd.png / erd.pdf) found in /docs"
+          if ! find docs -iname "erd.png" -o -iname "erd.pdf" | grep -q .; then
+            echo "::error::No ERD file (erd.png / erd.pdf) found anywhere in /docs"
             exit 1
           fi
           echo "ERD file found."
