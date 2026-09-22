@@ -105,3 +105,34 @@ VALUES
     (2, '47km Half Route', 18, 99, 47.0),
     (3, 'Family Walk', 0, 99, 5.0);
 GO
+
+INSERT INTO Enrolments (ParticipantId, EventId, CategoryId, Status)
+VALUES
+    (3, 1, 1, 'Confirmed'),
+    (4, 2, 3, 'Confirmed'),
+    (3, 3, 5, 'Pending');
+GO
+
+INSERT INTO Results (EnrolmentId, FinishTime, FinishPosition, TotalFinishers)
+VALUES
+    (2, '03:45:12', 58, 412);
+GO
+
+/* Select Queries */ 
+SELECT *    
+FROM Users;
+
+SELECT *
+FROM EventTypes;
+
+SELECT *
+FROM Events;
+
+SELECT *
+FROM Categories;
+
+SELECT *
+FROM Enrolments;
+
+SELECT *
+FROM Results;
