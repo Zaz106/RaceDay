@@ -97,7 +97,7 @@ Couldn't start the job becuase of an orgnisation issue, we were told not to worr
 
 ## Video Presentation
 
-**Part 1 walkthrough (unlisted YouTube link):** _(insert link here)_
+**Part 1 walkthrough (unlisted YouTube link):** https://youtu.be/LJF7LCmvjg0 
 
 The video covers: A system overview, the ERD design decisions, the reasoning behind the endpoint
 plan and a live run of the SQL script in SSMS.
