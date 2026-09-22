@@ -30,3 +30,27 @@ CREATE TABLE EventTypes (
     Name            NVARCHAR(20) NOT NULL UNIQUE CHECK (Name IN ('Run', 'Walk', 'Cycle'))
 );
 GO
+
+CREATE TABLE Events (
+    EventId         INT IDENTITY(1,1) PRIMARY KEY,
+    OrganiserId     INT NOT NULL FOREIGN KEY REFERENCES Users(UserId),
+    EventTypeId     INT NOT NULL FOREIGN KEY REFERENCES EventTypes(EventTypeId),
+    Name            NVARCHAR(100) NOT NULL,
+    Description     NVARCHAR(1000) NULL,
+    EventDate       DATETIME2 NOT NULL,
+    Location        NVARCHAR(150) NOT NULL,
+    DistanceKm      DECIMAL(6,2) NOT NULL,
+    BannerImageUrl  NVARCHAR(500) NULL,
+    CreatedAt       DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
+);
+GO
+
+CREATE TABLE Categories (
+    CategoryId      INT IDENTITY(1,1) PRIMARY KEY,
+    EventId         INT NOT NULL FOREIGN KEY REFERENCES Events(EventId) ON DELETE CASCADE,
+    Name            NVARCHAR(50) NOT NULL,
+    MinAge          INT NULL,
+    MaxAge          INT NULL,
+    DistanceKm      DECIMAL(6,2) NULL
+);
+GO
