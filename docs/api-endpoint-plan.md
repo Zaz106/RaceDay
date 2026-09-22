@@ -35,3 +35,21 @@ Role legend: **None** = public, **Any** = any authenticated user, **Organiser** 
 | POST | /api/events/{eventId}/categories | Adds a category to an event | Organiser | `{ name, minAge, maxAge, distanceKm }` | 201 Created - category object / 403 Forbidden - not event owner / 404 Not Found |
 | PUT | /api/categories/{id} | Updates a category | Organiser | `{ name, minAge, maxAge, distanceKm }` | 200 OK - updated category / 403 Forbidden / 404 Not Found |
 | DELETE | /api/categories/{id} | Removes a category | Organiser | None | 204 No Content / 403 Forbidden / 404 Not Found |
+
+## Event Enrolments
+
+| HTTP Method | Route | Description | Role Required | Request Body | Expected Response |
+|---|---|---|---|---|---|
+| POST | /api/events/{eventId}/enrolments | Enrols the logged-in participant into an event under a chosen category | Participant | `{ categoryId }` | 201 Created - enrolment object / 409 Conflict - already enrolled / 404 Not Found - event or category does not exist |
+| GET | /api/enrolments/me | Lists the logged-in participant's own enrolments | Participant | None | 200 OK - array of enrolments |
+| GET | /api/events/{eventId}/enrolments | Lists all enrolments for an event (organiser view) | Organiser | None | 200 OK - array of enrolments / 403 Forbidden - not event owner / 404 Not Found |
+| DELETE | /api/enrolments/{id} | Cancels the logged-in participant's own enrolment | Participant | None | 204 No Content / 403 Forbidden - not the owner / 404 Not Found |
+
+## Results
+
+| HTTP Method | Route | Description | Role Required | Request Body | Expected Response |
+|---|---|---|---|---|---|
+| POST | /api/enrolments/{enrolmentId}/results | Captures a finish time and position for a participant's enrolment | Organiser | `{ finishTime, finishPosition, totalFinishers }` | 201 Created - result object / 403 Forbidden - not event owner / 404 Not Found / 409 Conflict - result already captured |
+| PUT | /api/results/{id} | Updates a previously captured result | Organiser | `{ finishTime, finishPosition, totalFinishers }` | 200 OK - updated result / 403 Forbidden / 404 Not Found |
+| GET | /api/results/me | Lists the logged-in participant's personal result history | Participant | None | 200 OK - array of results with event/category detail |
+| GET | /api/events/{eventId}/results | Lists all published results for an event | None | None | 200 OK - array of results / 404 Not Found - event does not exist |
