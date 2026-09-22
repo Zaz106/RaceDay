@@ -42,3 +42,62 @@ The system is being built progressively across three parts of this POE:
 │   └── database-schema.sql       # SQL Server script - schema, constraints, and seed data
 └── README.md                     # This file
 ```
+
+## ERD - Design Decisions
+
+The ERD (`docs/erd.drawio`, exported to `docs/screenshots/erd.png`) models 6 entities using crow's
+foot notation:
+
+![RaceDay ERD](docs/screenshots/erd.png)
+
+### ERD Summary
+
+| Relationship | Cardinality |
+|---|---|
+| Users (Organiser) -> Events | one-to-many |
+| EventTypes -> Events | one-to-many |
+| Events -> Categories | one-to-many |
+| Users (Participant) -> Enrolments | one-to-many |
+| Events -> Enrolments | one-to-many |
+| Categories -> Enrolments | one-to-many |
+| Enrolments -> Results | one-to-one |
+
+Notes on modelling choices:
+- A single `Users` table with a `Role` column (`Organiser` / `Participant`) is used instead of
+  separate role tables, to keep authentication and login logic centralised for Part 2.
+- `EventTypeId` is a lookup foreign key (Run / Walk / Cycle) rather than a raw string on `Events`,
+  keeping the value list constrained and easy to extend.
+- `Results.EnrolmentId` is a unique foreign key, enforcing exactly one result per enrolment.
+
+## Setup Notes
+
+### Running the SQL script
+1. Open SQL Server Management Studio (SSMS) and connect to a local or clean SQL Server instance.
+2. Open `docs/database-schema.sql`.
+3. Execute the script (F5). It drops and recreates the `RaceDayDb` database, creates all tables
+   with constraints, and seeds sample data (2 Organisers, 2 Participants, 3 Events, categories per
+   event and sample enrolments/results).
+4. Confirmed working - see the output below for the successful execution.
+
+![SQL script execution output in SSMS](docs/screenshots/database-schema-output.png)
+
+### Viewing / editing the ERD
+Open [diagrams.net](https://app.diagrams.net) -> **File -> Open From -> Device** -> select
+`docs/erd.drawio`.
+
+## CI/CD
+
+A GitHub Actions workflow at `.github/workflows/validate-docs.yml` runs on every push and confirms
+the required Part 1 files are present in `/docs` and that `README.md` exists at the repository
+root.
+
+**Green build screenshot:**
+
+_(insert screenshot of the successful Actions run here)_
+
+## Video Presentation
+
+**Part 1 walkthrough (unlisted YouTube link):** _(insert link here)_
+
+The video covers: A system overview, the ERD design decisions, the reasoning behind the endpoint
+plan and a live run of the SQL script in SSMS.
