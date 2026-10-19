@@ -11,3 +11,9 @@ obj/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local test output and configuration
+TestResults/
+*.trx
+appsettings.Local.json
+*.log

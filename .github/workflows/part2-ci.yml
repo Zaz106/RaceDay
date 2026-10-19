@@ -1,0 +1,38 @@
+name: Part 2 API build and tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Validate submission structure
+        shell: bash
+        run: |
+          test -s docs/screenshots/erd.png
+          test -s docs/api-endpoint-plan.md
+          test -s docs/database-schema.sql
+          test -s README.md
+          test -s RaceDay.sln
+          test -s Part2/RaceDay.Api/RaceDay.Api.csproj
+          test -s Part2/RaceDay.Tests/RaceDay.Tests.csproj
+      - run: dotnet restore RaceDay.sln
+      - run: dotnet build RaceDay.sln --configuration Release --no-restore
+      - run: dotnet test RaceDay.sln --configuration Release --no-build --logger trx --results-directory TestResults
+      - name: Check Code-First model matches migration
+        run: |
+          dotnet tool restore
+          dotnet ef migrations has-pending-model-changes --project Part2/RaceDay.Api --configuration Release --no-build
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part2-test-results
+          path: TestResults/*.trx
+
