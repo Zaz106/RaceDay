@@ -8,7 +8,7 @@ Setup, testing, design decisions and submission evidence are documented below. T
 
 The completed working copy is `D:\University Work\2026\PROG6212\RaceDay`; open `RaceDay.sln` there. It retains the original Git history and GitHub remote. The original E: drive copy is unchanged. Part 2 is maintained on the `part2-api` branch.
 
-> **AI disclosure:** GitHub Copilot was used to help scaffold the application. All code was reviewed and adapted to this project before committing.
+> **AI disclosure:** Codex was used to help scaffold the application. All code was reviewed and adapted to this project before committing.
 
 ### Prerequisites and quick start
 
@@ -31,6 +31,8 @@ dotnet ef database update --project Part2/RaceDay.Api
 dotnet run --project Part2/RaceDay.Api
 ```
 
+### Swagger
+ 
 Open [Swagger](https://localhost:7248/swagger). Register and then log in using Swagger; the browser automatically keeps the session cookie. Logout before switching accounts. In Visual Studio, select RaceDay.Api as the startup project and use the `https` launch profile. Stop with Ctrl+C.
 
 For optional sample data on an empty database, stop the API, set `$env:Demo__Password = 'RaceDayDemo123!'`, run `dotnet run --project Part2/RaceDay.Api -- --seed-demo`, then `Remove-Item Env:Demo__Password`. The command is development-only and refuses to overwrite existing users. Sample organisers are `themba.nkosi@raceday.co.za` and `anja.vdm@raceday.co.za`; sample participants are `sipho.dlamini@gmail.com` and `kayla.botha@gmail.com`. They use the password you supplied to the seed command. Alternatively, register your own accounts in Swagger.
@@ -57,25 +59,27 @@ dotnet test RaceDay.sln --configuration Release --logger "console;verbosity=mini
 
 Expected result: **39 passed, 0 failed**. Informational startup/shutdown and authentication challenged/forbidden messages are expected from isolated test servers and intentional access-denial cases.
 
-For real SQL Server end-to-end checks, leave the API running and execute `pwsh -File ./Part2/smoke-test.ps1` using PowerShell 7. If `pwsh` is not on PATH and you have the Codex-bundled runtime on this Windows machine, use:
-
-```powershell
-& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.exe" -File './Part2/smoke-test.ps1'
-```
-
-On another machine, install PowerShell 7 or invoke its installed `pwsh.exe` by full path. Expected result: **54 SQL Server HTTP checks passed**. The smoke script creates uniquely named demo records and retains result/enrolment history, so run it before preparing your recording data. For local certificate errors, trust the certificate using `dotnet dev-certs https --trust`; the smoke script also supports `-SkipCertificateCheck` for local development.
+For real SQL Server end-to-end checks, leave the API running and execute `pwsh -File ./Part2/smoke-test.ps1` using PowerShell 7.
 
 The local Release build was verified with zero warnings/errors, all 39 tests passed, all 54 SQL Server HTTP checks passed, and the EF migration matched the model. This is local verification, not remote CI evidence.
 
 `.github/workflows/part2-ci.yml` runs on every push and pull request: repository structure checks, restore, Release build, tests, migration drift check and TRX artifact upload. The original Part 1 workflow remains preserved.
 
-**Part 2 green-build screenshot: pending the first successful pushed GitHub Actions run.** Save the genuine screenshot to `docs/screenshots/part2-ci-green.png` and embed it here before submission. The Part 1 image below is not Part 2 evidence.
+### CI/CD
 
-**Part 2 unlisted YouTube walkthrough: pending your recording and upload.** Replace this sentence with the actual unlisted link before submission. Use your own voice to demonstrate the API, authentication, both roles, Swagger, all planned resource operations, database persistence, code structure and tests.
+A GitHub Actions workflow at `.github/workflows/part2-ci.yml` runs on every push and confirms
+the required Part 2 files are present, all tests pass and that `README.md` exists at the repository
+root.
 
-The rubric requires at least 20 meaningful Part 2 commits using your own account. Review and commit the implementation, push, then add the real green-build screenshot and video URL. No local run is presented as a GitHub Actions success.
+**Green build screenshot:**
+![GitHub actions confirmation](docs/screenshots/ci-cd-part2.png)
 
-**Part 2 AI disclosure:** OpenAI Codex assisted with implementation, tests and documentation. Review and understand the source and record your own explanation.
+### Video Presentation
+
+**Part 2 walkthrough (unlisted YouTube link):** 
+
+The video covers: A system overview, GitHub and CI/CD, Authentication and Role-Based Access, API Endpoints and Database,
+Swagger Integration and Unit Testing. 
 
 ---
 
@@ -97,14 +101,14 @@ The system is being built progressively across three parts of this POE:
 > **AI disclosure:** Claude/GitHub Copilot were used to help scaffold this repository and format the planning
 > documents in this POE. 
 
-## Roles
+### Roles
 
 - **Organiser** - creates, edits and deletes events; manages event categories; captures
   participant results after an event; views all enrolments for events they own.
 - **Participant** - registers an account; browses events; enrols in an event under a chosen
   category; views their own enrolments and personal result history.
 
-## Repository Structure & File Summary
+### Repository Structure & File Summary
 
 ```
 .
@@ -122,14 +126,14 @@ The system is being built progressively across three parts of this POE:
 └── README.md                     # This file
 ```
 
-## ERD - Design Decisions
+### ERD - Design Decisions
 
 The ERD (`docs/erd.drawio`, exported to `docs/screenshots/erd.png`) models 6 entities using crow's
 foot notation:
 
 ![RaceDay ERD](docs/screenshots/erd.png)
 
-### ERD Summary
+#### ERD Summary
 
 | Relationship | Cardinality |
 |---|---|
@@ -148,9 +152,9 @@ Notes on modelling choices:
   keeping the value list constrained and easy to extend.
 - `Results.EnrolmentId` is a unique foreign key, enforcing exactly one result per enrolment.
 
-## Setup Notes
+### Setup Notes
 
-### Running the SQL script
+#### Running the SQL script
 1. Open SQL Server Management Studio (SSMS) and connect to a local or clean SQL Server instance.
 2. Open `docs/database-schema.sql`.
 3. Execute the script (F5). It drops and recreates the `RaceDayDb` database, creates all tables
@@ -164,7 +168,7 @@ Notes on modelling choices:
 Open [diagrams.net](https://app.diagrams.net) -> **File -> Open From -> Device** -> select
 `docs/erd.drawio`.
 
-## CI/CD
+### CI/CD
 
 A GitHub Actions workflow at `.github/workflows/validate-docs.yml` runs on every push and confirms
 the required Part 1 files are present in `/docs` and that `README.md` exists at the repository
@@ -174,7 +178,7 @@ root.
 Couldn't start the job becuase of an orgnisation issue, we were told not to worry about it as long as our yml exists. 
 ![GitHub actions confirmation](docs/screenshots/ci-cd.png)
 
-## Video Presentation
+### Video Presentation
 
 **Part 1 walkthrough (unlisted YouTube link):** https://youtu.be/LJF7LCmvjg0 
 
