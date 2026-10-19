@@ -76,7 +76,7 @@ root.
 
 ### Video Presentation
 
-**Part 2 walkthrough (unlisted YouTube link):** 
+**Part 2 walkthrough (unlisted YouTube link):** https://youtu.be/Lt9aHmDD1o8?si=iKeBp5-PG9MJ0SIz
 
 The video covers: A system overview, GitHub and CI/CD, Authentication and Role-Based Access, API Endpoints and Database,
 Swagger Integration and Unit Testing. 
