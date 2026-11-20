@@ -1,0 +1,12 @@
+@{
+    var messages = new List<(string Css, string Text)>();
+    if (TempData["Success"] is string s) messages.Add(("alert-success", s));
+    if (TempData["Info"] is string i) messages.Add(("alert-info", i));
+    if (TempData["Warning"] is string w) messages.Add(("alert-warning", w));
+    if (TempData["Error"] is string e) messages.Add(("alert-danger", e));
+    if (ViewData["Error"] is string v) messages.Add(("alert-danger", v));
+}
+@foreach (var (css, text) in messages)
+{
+    <div class="alert @css" role="alert">@text</div>
+}
