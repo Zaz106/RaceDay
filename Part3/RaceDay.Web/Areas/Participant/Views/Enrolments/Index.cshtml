@@ -1,0 +1,54 @@
+@model List<EnrolmentDto>
+@{
+    ViewData["Title"] = "My Events";
+}
+<div class="page-head">
+    <div>
+        <h1>My Events</h1>
+        <p>Every event you have entered and where each entry stands.</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Browse events</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="rd-card empty">
+        <h3>You Have Not Entered Any Events</h3>
+        <p>Find an event you like and pick a category to enter.</p>
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Browse events</a>
+    </div>
+}
+else
+{
+    <div class="rd-card">
+        <div class="table-wrap">
+            <table class="rd-table">
+                <thead><tr><th>Event</th><th>Date</th><th>Category</th><th>Entered</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var e in Model)
+                    {
+                        var upcoming = !Display.IsPast(e.EventDate);
+                        <tr>
+                            <td><a asp-controller="Events" asp-action="Details" asp-route-id="@e.EventId"><strong>@e.EventName</strong></a></td>
+                            <td class="nowrap">@Display.Date(e.EventDate)<div class="muted small">@(upcoming ? Display.Countdown(e.EventDate) : "Finished")</div></td>
+                            <td>@e.CategoryName</td>
+                            <td class="nowrap">@Display.Date(e.EnrolmentDate)</td>
+                            <td><partial name="_StatusBadge" model="e.Status" /></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-outline-secondary btn-sm" asp-controller="Events" asp-action="Details" asp-route-id="@e.EventId">View</a>
+                                    @if (upcoming && e.Status != EnrolmentStatus.Cancelled)
+                                    {
+                                        <form asp-action="Cancel" asp-route-id="@e.EnrolmentId" method="post">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm" data-confirm="Cancel your entry for &quot;@e.EventName&quot;?">Cancel entry</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

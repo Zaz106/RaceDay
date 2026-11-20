@@ -1,0 +1,48 @@
+@model List<ResultDto>
+@{
+    ViewData["Title"] = "My Results";
+}
+<div class="page-head">
+    <div>
+        <h1>My Results</h1>
+        <p>Your race history across every completed event you entered.</p>
+    </div>
+    @if (Model.Count > 0)
+    {
+        <div class="head-stat">
+            <div class="head-stat-top"><span class="head-stat-value">@Model.Count</span><span class="trend">@Icons.Svg("arrow-up-right")</span></div>
+            <div class="head-stat-label">@(Model.Count == 1 ? "Race" : "Races") completed</div>
+        </div>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="rd-card empty">
+        <h3>No Results Yet</h3>
+        <p>Results appear here after an organiser publishes them for an event you entered.</p>
+        <a class="btn btn-primary" asp-controller="Enrolments" asp-action="Index">View My Events</a>
+    </div>
+}
+else
+{
+    <div class="rd-card">
+        <div class="table-wrap">
+            <table class="rd-table">
+                <thead><tr><th>Event</th><th>Date</th><th>Category</th><th>Finish time</th><th>Finishing position</th></tr></thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td><a asp-controller="Events" asp-action="Details" asp-route-id="@r.EventId"><strong>@r.EventName</strong></a></td>
+                            <td class="nowrap">@Display.Date(r.EventDate)</td>
+                            <td>@r.CategoryName</td>
+                            <td><span class="result-time num">@Display.FinishTime(r.FinishTime)</span></td>
+                            <td><span class="result-position">@Display.Ordinal(r.FinishPosition)</span> <span class="muted">of @r.TotalFinishers finishers</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
