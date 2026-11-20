@@ -1,0 +1,42 @@
+@model LandingViewModel
+@{
+    ViewData["Title"] = "Find Your Next Start Line";
+    ViewData["FullWidth"] = true;
+}
+<section class="hero">
+    <div class="container">
+        <p class="eyebrow">Road running, walking and cycling</p>
+        <h1>Find Your Next<br /><span>Start Line</span></h1>
+        <p>Browse events across South Africa, enter in the category that suits you, and keep every finish time in one place. Organisers manage entries and publish results.</p>
+        <div class="mt-4">
+            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Create an account</a>
+            <a class="btn btn-outline-light btn-on-dark btn-lg" asp-controller="Account" asp-action="Login">Log in</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps">
+        <div class="rd-card rd-card-body"><div class="step-no">01</div><h3>Browse</h3><p class="muted mb-0">Filter upcoming runs, walks and rides by type, place and date.</p></div>
+        <div class="rd-card rd-card-body"><div class="step-no">02</div><h3>Enter</h3><p class="muted mb-0">Choose a category and your entry is recorded straight away.</p></div>
+        <div class="rd-card rd-card-body"><div class="step-no">03</div><h3>Track</h3><p class="muted mb-0">After race day your finish time and position appear in My Results.</p></div>
+    </div>
+
+    <h2 class="section-title">Next Up</h2>
+    @if (Model.Upcoming.Count == 0)
+    {
+        <div class="rd-card empty"><h3>No Upcoming Events Yet</h3><p class="mb-0">Check back soon, or register as an Organiser to list the first one.</p></div>
+    }
+    else
+    {
+        <div class="event-grid">
+            @foreach (var ev in Model.Upcoming)
+            {
+                var href = Url.Action("Details", "Events", new { area = "Participant", id = ev.EventId })!;
+                <partial name="_EventCard" model="new EventCardModel(ev, href)" />
+            }
+        </div>
+        <p class="muted mt-3">Log in as a Participant to see full details and enter an event.</p>
+    }
+</div>
