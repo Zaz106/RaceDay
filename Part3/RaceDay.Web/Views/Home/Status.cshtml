@@ -1,0 +1,11 @@
+@model int
+@{
+    var notFound = Model == 404;
+    ViewData["Title"] = notFound ? "Page Not Found" : "Request Problem";
+}
+<div class="empty rd-card">
+    <p class="eyebrow">@Model</p>
+    <h1>@(notFound ? "Page Not Found" : "We Could Not Complete That Request")</h1>
+    <p>@(notFound ? "The page you are looking for does not exist or has moved." : "Please go back and try again.")</p>
+    <a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Back to RaceDay</a>
+</div>

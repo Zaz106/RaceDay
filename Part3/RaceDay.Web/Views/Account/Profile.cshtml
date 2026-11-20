@@ -1,0 +1,72 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profile";
+    var user = Model.User;
+    var sessionUser = Context.Session.GetUser()!;
+}
+<div class="page-head">
+    <div>
+        <h1>Profile</h1>
+        <p>Your personal information and profile picture.</p>
+    </div>
+    <span class="chip">@user.Role</span>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="rd-card rd-card-body text-center">
+            @if (!string.IsNullOrEmpty(user.ProfilePictureUrl))
+            {
+                <img class="avatar avatar-lg mb-3" src="@user.ProfilePictureUrl" alt="Your profile picture" />
+            }
+            else
+            {
+                <span class="avatar avatar-lg mb-3" aria-hidden="true">@sessionUser.Initials</span>
+            }
+            <h2 class="h4">@user.FirstName @user.LastName</h2>
+            <p class="muted">@user.Email</p>
+            <form asp-action="Picture" method="post" enctype="multipart/form-data" class="text-start">
+                <label for="file" class="form-label">Profile picture</label>
+                <div>
+                    <input id="file" name="file" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" data-image required />
+                    <span class="invalid-text" data-file-error></span>
+                </div>
+                <div class="form-text mb-3">JPG, PNG or WEBP, up to 5 MB.</div>
+                <button type="submit" class="btn btn-primary w-100" data-busy="Uploading...">Upload picture</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="rd-card">
+            <div class="rd-card-head"><h2 class="h4">Personal Details</h2></div>
+            <div class="rd-card-body">
+                <form asp-action="Profile" method="post">
+                    <div asp-validation-summary="ModelOnly"></div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="Form.FirstName" class="form-label"></label>
+                            <input asp-for="Form.FirstName" class="form-control" />
+                            <span asp-validation-for="Form.FirstName" class="field-validation-error"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Form.LastName" class="form-label"></label>
+                            <input asp-for="Form.LastName" class="form-control" />
+                            <span asp-validation-for="Form.LastName" class="field-validation-error"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Form.PhoneNumber" class="form-label"></label>
+                        <input asp-for="Form.PhoneNumber" type="tel" class="form-control" />
+                        <span asp-validation-for="Form.PhoneNumber" class="field-validation-error"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="form-label">Email address</label>
+                        <input id="email" class="form-control" value="@user.Email" disabled />
+                        <div class="form-text">Your email address and role cannot be changed.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-busy="Saving...">Save changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var user = Context.Session.GetUser()!;
+}
+<div class="page-head">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, @user.FirstName. Here is where your events stand.</p>
+    </div>
+    <div class="head-actions">
+        <div class="head-stat">
+            <div class="head-stat-top"><span class="head-stat-value">@Model.TotalEnrolments.ToString("N0")</span><span class="trend">@Icons.Svg("arrow-up-right")</span></div>
+            <div class="head-stat-label">Total enrolments, @Model.PendingCount pending</div>
+        </div>
+        <a class="btn btn-primary ms-4" asp-controller="Events" asp-action="Create">Create event</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-4">
+        <div class="stat"><div class="eyebrow">Events created</div><div class="stat-value">@Model.Events.Count</div><div class="stat-note">across all dates</div></div>
+    </div>
+    <div class="col-4">
+        <div class="stat">
+            <div class="eyebrow">Upcoming events</div><div class="stat-value">@Model.UpcomingCount</div>
+            <div class="stat-note">@(Model.Next is { } next ? $"Next: {Display.Date(next.EventDate)}" : "None scheduled")</div>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="stat"><div class="eyebrow">Results due</div><div class="stat-value">@Model.ResultsDue</div><div class="stat-note">finished events with missing results</div></div>
+    </div>
+</div>
+
+<div class="rd-card">
+    <div class="rd-card-head"><h2 class="h4">Your Events</h2></div>
+    @if (Model.Events.Count == 0)
+    {
+        <div class="empty">
+            <h3>No Events Yet</h3>
+            <p>Create your first event to start taking entries.</p>
+            <a class="btn btn-primary" asp-controller="Events" asp-action="Create">Create event</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="rd-table">
+                <thead>
+                    <tr><th>Event</th><th>Date</th><th>Distance</th><th class="text-end">Enrolments</th><th class="text-end">Categories</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var ev in Model.Events)
+                    {
+                        var finished = Display.IsPast(ev.EventDate);
+                        <tr>
+                            <td><strong>@ev.Name</strong><div class="muted small">@ev.Location</div></td>
+                            <td class="nowrap">@Display.Date(ev.EventDate)<div class="muted small">@(finished ? "Finished" : Display.Countdown(ev.EventDate))</div></td>
+                            <td class="num">@Display.Distance(ev.DistanceKm)</td>
+                            <td class="text-end num">@ev.EnrolmentCount @if (ev.PendingCount > 0) { <div class="muted small">@ev.PendingCount pending</div> }</td>
+                            <td class="text-end num">@ev.CategoryCount</td>
+                            <td>
+                                @if (!finished) { <partial name="_StatusBadge" model="@("Upcoming")" /> }
+                                else if (ev.ResultCount < ev.EnrolmentCount) { <partial name="_StatusBadge" model="@("Pending")" /> <span class="muted small d-block">Results due</span> }
+                                else { <partial name="_StatusBadge" model="@("Finished")" /> }
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-outline-secondary btn-sm" asp-controller="Enrolments" asp-action="Index" asp-route-eventId="@ev.EventId">Enrolments</a>
+                                    @if (finished)
+                                    {
+                                        <a class="btn btn-primary btn-sm" asp-controller="Results" asp-action="Index" asp-route-eventId="@ev.EventId">Results</a>
+                                    }
+                                    else
+                                    {
+                                        <a class="btn btn-outline-secondary btn-sm" asp-controller="Events" asp-action="Edit" asp-route-id="@ev.EventId">Edit</a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

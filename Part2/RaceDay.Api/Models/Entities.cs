@@ -9,6 +9,7 @@ public class User
     public string PasswordHash { get; set; } = "";
     public string Role { get; set; } = "";
     public string? PhoneNumber { get; set; }
+    public string? ProfilePictureUrl { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 

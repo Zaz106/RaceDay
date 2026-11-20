@@ -1,0 +1,9 @@
+@model SessionUser
+@if (!string.IsNullOrEmpty(Model.ProfilePictureUrl))
+{
+    <img class="avatar" src="@Model.ProfilePictureUrl" alt="" />
+}
+else
+{
+    <span class="avatar" aria-hidden="true">@Model.Initials</span>
+}

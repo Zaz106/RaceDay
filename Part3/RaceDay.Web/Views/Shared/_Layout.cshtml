@@ -1,0 +1,52 @@
+@{
+    await Context.Session.LoadAsync();
+    var user = Context.Session.GetUser();
+    var title = ViewData["Title"] as string;
+    var fullWidth = ViewData["FullWidth"] is true;
+    var nav = user?.Role switch
+    {
+        SessionUser.Organiser => "_NavOrganiser",
+        SessionUser.Participant => "_NavParticipant",
+        _ => "_NavPublic"
+    };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(string.IsNullOrEmpty(title) ? "RaceDay" : $"{title} | RaceDay")</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/fonts.css" />
+    <link rel="stylesheet" href="~/css/raceday.css" asp-append-version="true" />
+</head>
+<body>
+    <partial name="@nav" model="user" />
+    <main class="@(fullWidth ? "main-flush" : "")">
+        @if (fullWidth)
+        {
+            <div class="container"><partial name="_Alerts" /></div>
+            @RenderBody()
+        }
+        else
+        {
+            <div class="container">
+                <partial name="_Alerts" />
+                @RenderBody()
+            </div>
+        }
+    </main>
+    <footer class="rd-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>RaceDay - road running, walking and cycling events across South Africa.</span>
+            <span>PROG6212 POE Part 3</span>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

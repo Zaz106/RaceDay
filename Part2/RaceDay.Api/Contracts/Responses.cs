@@ -1,9 +1,9 @@
 using System.Linq.Expressions;
 using RaceDay.Api.Models;
 namespace RaceDay.Api.Contracts;
-public record UserResponse(int UserId, string FirstName, string LastName, string Email, string Role, string? PhoneNumber)
+public record UserResponse(int UserId, string FirstName, string LastName, string Email, string Role, string? PhoneNumber, string? ProfilePictureUrl)
 {
-    public static UserResponse From(User u) => new(u.UserId, u.FirstName, u.LastName, u.Email, u.Role, u.PhoneNumber);
+    public static UserResponse From(User u) => new(u.UserId, u.FirstName, u.LastName, u.Email, u.Role, u.PhoneNumber, u.ProfilePictureUrl);
 }
 public record EventResponse(int EventId, int OrganiserId, string Name, string? Description, DateTime EventDate,
     string Location, decimal DistanceKm, int EventTypeId, string EventType, string? BannerImageUrl)
@@ -11,6 +11,9 @@ public record EventResponse(int EventId, int OrganiserId, string Name, string? D
     public static readonly Expression<Func<RaceEvent, EventResponse>> Projection = e =>
         new(e.EventId, e.OrganiserId, e.Name, e.Description, e.EventDate, e.Location, e.DistanceKm, e.EventTypeId, e.EventType.Name, e.BannerImageUrl);
 }
+/// <summary>An event owned by the Organiser with live counts for the dashboard. EnrolmentCount excludes cancelled entries.</summary>
+public record OrganiserEventResponse(int EventId, string Name, DateTime EventDate, string Location, decimal DistanceKm,
+    string EventType, string? BannerImageUrl, int EnrolmentCount, int PendingCount, int CategoryCount, int ResultCount);
 public record CategoryResponse(int CategoryId, int EventId, string Name, int? MinAge, int? MaxAge, decimal? DistanceKm)
 {
     public static CategoryResponse From(Category c) => new(c.CategoryId, c.EventId, c.Name, c.MinAge, c.MaxAge, c.DistanceKm);

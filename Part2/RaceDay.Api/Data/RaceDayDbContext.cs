@@ -24,6 +24,7 @@ public class RaceDayDbContext(DbContextOptions<RaceDayDbContext> options) : DbCo
         user.Property(x => x.PasswordHash).HasMaxLength(255).IsRequired();
         user.Property(x => x.Role).HasMaxLength(20).IsRequired();
         user.Property(x => x.PhoneNumber).HasMaxLength(20);
+        user.Property(x => x.ProfilePictureUrl).HasMaxLength(500);
         user.Property(x => x.CreatedAt).HasDefaultValueSql("SYSUTCDATETIME()");
 
         var type = model.Entity<EventType>();

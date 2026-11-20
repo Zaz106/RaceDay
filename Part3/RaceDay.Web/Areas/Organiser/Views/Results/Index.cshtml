@@ -1,0 +1,86 @@
+@model ResultsEntryViewModel
+@{
+    ViewData["Title"] = "Results";
+}
+@if (Model.Event is null)
+{
+    <partial name="_EventPicker" model="Model.Picker" />
+    return;
+}
+@{
+    var ev = Model.Event;
+}
+<div class="page-head">
+    <div>
+        <h1>Results</h1>
+        <p>@ev.Name, @Display.Date(ev.EventDate). Saved results are published to participants immediately.</p>
+    </div>
+    <partial name="_EventSwitch" model="Model.Picker" />
+</div>
+
+@if (!Model.EventFinished)
+{
+    <div class="alert alert-warning" role="status">Results can be captured once the event has finished. This event starts @Display.DateTimeText(ev.EventDate).</div>
+}
+
+<div class="rd-card">
+    <div class="rd-card-head">
+        <h2 class="h4">Finishers</h2>
+        <span class="chip">@Model.Rows.Count(r => r.Result is not null) of @Model.Rows.Count recorded</span>
+    </div>
+    @if (Model.Rows.Count == 0)
+    {
+        <div class="empty"><h3>No Active Entries</h3><p class="mb-0">There are no confirmed or pending participants for this event.</p></div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="rd-table">
+                <thead>
+                    <tr><th>Participant</th><th>Category</th><th>Status</th><th>Finish time</th><th>Position</th><th>Total finishers</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        var e = row.Enrolment;
+                        var r = row.Result;
+                        var formId = $"result-{e.EnrolmentId}";
+                        <tr>
+                            <td>
+                                <strong>@e.ParticipantName</strong>
+                                <form id="@formId" asp-action="Save" method="post">
+                                    <input type="hidden" name="EventId" value="@ev.EventId" form="@formId" />
+                                    <input type="hidden" name="EnrolmentId" value="@e.EnrolmentId" form="@formId" />
+                                    @if (r is not null) { <input type="hidden" name="ResultId" value="@r.ResultId" form="@formId" /> }
+                                </form>
+                            </td>
+                            <td>@e.CategoryName</td>
+                            <td><partial name="_StatusBadge" model="e.Status" /></td>
+                            <td>
+                                <label class="visually-hidden" for="time-@e.EnrolmentId">Finish time for @e.ParticipantName</label>
+                                <input id="time-@e.EnrolmentId" name="FinishTime" form="@formId" class="form-control inline-field num" placeholder="h:mm:ss"
+                                       pattern="\d{1,2}:[0-5]\d:[0-5]\d" title="Use h:mm:ss, for example 1:45:30" required disabled="@(!Model.EventFinished)"
+                                       value="@(r is null ? "" : Display.FinishTime(r.FinishTime))" />
+                            </td>
+                            <td>
+                                <label class="visually-hidden" for="pos-@e.EnrolmentId">Position for @e.ParticipantName</label>
+                                <input id="pos-@e.EnrolmentId" name="FinishPosition" form="@formId" type="number" min="1" class="form-control inline-field-sm num" required disabled="@(!Model.EventFinished)"
+                                       value="@(r?.FinishPosition.ToString() ?? "")" />
+                            </td>
+                            <td>
+                                <label class="visually-hidden" for="tot-@e.EnrolmentId">Total finishers for @e.ParticipantName</label>
+                                <input id="tot-@e.EnrolmentId" name="TotalFinishers" form="@formId" type="number" min="1" class="form-control inline-field-sm num" required disabled="@(!Model.EventFinished)"
+                                       value="@(r?.TotalFinishers ?? Model.DefaultTotal)" />
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <button type="submit" form="@formId" class="btn btn-primary btn-sm" disabled="@(!Model.EventFinished)">@(r is null ? "Save and publish" : "Update")</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

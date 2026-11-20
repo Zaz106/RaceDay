@@ -1,0 +1,13 @@
+@model EventPickerModel
+<form method="get" asp-area="Organiser" asp-controller="@Model.Controller" asp-action="Index" class="d-flex gap-2 align-items-end">
+    <div>
+        <label for="eventId" class="form-label">Event</label>
+        <select id="eventId" name="eventId" class="form-select">
+            @foreach (var ev in Model.Events)
+            {
+                <option value="@ev.EventId" selected="@(ev.EventId == Model.SelectedId)">@ev.Name (@Display.Date(ev.EventDate))</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-outline-secondary">Switch</button>
+</form>

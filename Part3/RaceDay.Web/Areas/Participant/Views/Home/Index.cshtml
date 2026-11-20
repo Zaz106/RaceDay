@@ -1,0 +1,62 @@
+@model ParticipantHomeViewModel
+@{
+    ViewData["Title"] = "Upcoming Events";
+}
+<div class="page-head">
+    <div>
+        <h1>Upcoming Events</h1>
+        <p>Find a run, walk or ride and enter in a few clicks.</p>
+    </div>
+    <div class="head-stat">
+        <div class="head-stat-top"><span class="head-stat-value">@Model.Events.Count</span><span class="trend">@Icons.Svg("arrow-up-right")</span></div>
+        <div class="head-stat-label">@(Model.Filtered ? "Events match your filters" : "Upcoming events")</div>
+    </div>
+</div>
+
+<form method="get" asp-area="Participant" asp-controller="Home" asp-action="Index" class="rd-card rd-card-body mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label for="type" class="form-label">Event type</label>
+            <select id="type" name="type" class="form-select">
+                <option value="">All types</option>
+                @foreach (var (id, name) in EventTypes.All)
+                {
+                    <option value="@id" selected="@(Model.Type == id)">@name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="location" class="form-label">Location</label>
+            <input id="location" name="location" class="form-control" placeholder="City or province" value="@Model.Location" maxlength="150" />
+        </div>
+        <div class="col-md-3">
+            <label for="date" class="form-label">Date</label>
+            <input id="date" name="date" type="date" class="form-control" value="@Display.DateInput(Model.Date)" />
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-fill">Filter</button>
+            @if (Model.Filtered)
+            {
+                <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Home", new { area = "Participant" })">Clear</a>
+            }
+        </div>
+    </div>
+</form>
+
+@if (Model.Events.Count == 0)
+{
+    <div class="rd-card empty">
+        <h3>@(Model.Filtered ? "No Events Match Your Filters" : "No Upcoming Events Right Now")</h3>
+        <p class="mb-0">@(Model.Filtered ? "Try a different type, place or date, or clear the filters." : "New events appear here as soon as organisers publish them.")</p>
+    </div>
+}
+else
+{
+    <div class="event-grid">
+        @foreach (var ev in Model.Events)
+        {
+            var href = Url.Action("Details", "Events", new { area = "Participant", id = ev.EventId })!;
+            <partial name="_EventCard" model="new EventCardModel(ev, href, Model.EntryStatuses.GetValueOrDefault(ev.EventId))" />
+        }
+    </div>
+}

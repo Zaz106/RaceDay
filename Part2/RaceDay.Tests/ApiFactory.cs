@@ -8,12 +8,14 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using RaceDay.Api.Contracts;
 using RaceDay.Api.Data;
+using RaceDay.Api.Storage;
 
 namespace RaceDay.Tests;
 
 public class ApiFactory : WebApplicationFactory<Program>
 {
     private readonly SqliteConnection connection = new("Data Source=:memory:");
+    public FakeImageStorage Storage { get; } = new();
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         connection.Open();
@@ -24,6 +26,8 @@ public class ApiFactory : WebApplicationFactory<Program>
             services.RemoveAll<DbContextOptions<RaceDayDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<RaceDayDbContext>>();
             services.AddDbContext<RaceDayDbContext>(o => o.UseSqlite(connection));
+            services.RemoveAll<IImageStorage>();
+            services.AddSingleton<IImageStorage>(Storage);
         });
     }
     public HttpClient Browser()

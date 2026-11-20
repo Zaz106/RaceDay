@@ -1,0 +1,28 @@
+@model SessionUser
+@{
+    var area = (string?)ViewContext.RouteData.Values["area"];
+    var controller = (string?)ViewContext.RouteData.Values["controller"];
+    string Active(string c) => area == "Participant" && controller == c ? "active" : "";
+}
+<header class="rd-nav">
+    <div class="container rd-nav-inner">
+        <a class="rd-brand" asp-area="Participant" asp-controller="Home" asp-action="Index">
+            <span class="rd-logo">@Icons.Svg("flag")</span>
+            <span class="rd-brand-name">RaceDay</span>
+        </a>
+        <nav class="rd-nav-pills" aria-label="Main">
+            <a class="nav-pill @(area == "Participant" && (controller == "Home" || controller == "Events") ? "active" : "")" title="Events" asp-area="Participant" asp-controller="Home" asp-action="Index"><span class="nav-ico">@Icons.Svg("calendar")</span><span class="nav-label">Events</span></a>
+            <a class="nav-pill @Active("Enrolments")" title="My Events" asp-area="Participant" asp-controller="Enrolments" asp-action="Index"><span class="nav-ico">@Icons.Svg("ticket")</span><span class="nav-label">My Events</span></a>
+            <a class="nav-pill @Active("Results")" title="My Results" asp-area="Participant" asp-controller="Results" asp-action="Index"><span class="nav-ico">@Icons.Svg("trophy")</span><span class="nav-label">My Results</span></a>
+        </nav>
+        <div class="rd-nav-user">
+            <a class="nav-user" asp-area="" asp-controller="Account" asp-action="Profile" title="Your profile">
+                <partial name="_Avatar" model="Model" />
+                <span>@Model.FullName</span>
+            </a>
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="nav-pill" title="Log out"><span class="nav-ico">@Icons.Svg("logout")</span><span class="nav-label">Log out</span></button>
+            </form>
+        </div>
+    </div>
+</header>

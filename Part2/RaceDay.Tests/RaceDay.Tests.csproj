@@ -9,5 +9,6 @@
     <ProjectReference Include="../RaceDay.Api/RaceDay.Api.csproj" />
     <Using Include="Xunit" />
     <None Include="../../docs/api-endpoint-plan.md" Link="api-endpoint-plan.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/part3-api-additions.md" Link="part3-api-additions.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

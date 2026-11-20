@@ -1,0 +1,31 @@
+@model SessionUser
+@{
+    var area = (string?)ViewContext.RouteData.Values["area"];
+    var controller = (string?)ViewContext.RouteData.Values["controller"];
+    string Active(string c) => area == "Organiser" && controller == c ? "active" : "";
+}
+<header class="rd-nav">
+    <div class="container rd-nav-inner">
+        <a class="rd-brand" asp-area="Organiser" asp-controller="Home" asp-action="Index">
+            <span class="rd-logo">@Icons.Svg("flag")</span>
+            <span class="rd-brand-name">RaceDay</span>
+            <span class="rd-role-tag">Organiser</span>
+        </a>
+        <nav class="rd-nav-pills" aria-label="Main">
+            <a class="nav-pill @Active("Home")" title="Dashboard" asp-area="Organiser" asp-controller="Home" asp-action="Index"><span class="nav-ico">@Icons.Svg("home")</span><span class="nav-label">Dashboard</span></a>
+            <a class="nav-pill @Active("Events")" title="Events" asp-area="Organiser" asp-controller="Events" asp-action="Index"><span class="nav-ico">@Icons.Svg("calendar")</span><span class="nav-label">Events</span></a>
+            <a class="nav-pill @Active("Categories")" title="Categories" asp-area="Organiser" asp-controller="Categories" asp-action="Index"><span class="nav-ico">@Icons.Svg("tag")</span><span class="nav-label">Categories</span></a>
+            <a class="nav-pill @Active("Enrolments")" title="Enrolments" asp-area="Organiser" asp-controller="Enrolments" asp-action="Index"><span class="nav-ico">@Icons.Svg("users")</span><span class="nav-label">Enrolments</span></a>
+            <a class="nav-pill @Active("Results")" title="Results" asp-area="Organiser" asp-controller="Results" asp-action="Index"><span class="nav-ico">@Icons.Svg("trophy")</span><span class="nav-label">Results</span></a>
+        </nav>
+        <div class="rd-nav-user">
+            <a class="nav-user" asp-area="" asp-controller="Account" asp-action="Profile" title="Your profile">
+                <partial name="_Avatar" model="Model" />
+                <span>@Model.FullName</span>
+            </a>
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="nav-pill" title="Log out"><span class="nav-ico">@Icons.Svg("logout")</span><span class="nav-label">Log out</span></button>
+            </form>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,17 @@
+@{
+    var controller = (string?)ViewContext.RouteData.Values["controller"];
+    var action = (string?)ViewContext.RouteData.Values["action"];
+    string Active(string c, string a) => controller == c && action == a ? "active" : "";
+}
+<header class="rd-nav">
+    <div class="container rd-nav-inner">
+        <a class="rd-brand" asp-area="" asp-controller="Home" asp-action="Index">
+            <span class="rd-logo">@Icons.Svg("flag")</span>
+            <span class="rd-brand-name">RaceDay</span>
+        </a>
+        <nav class="rd-nav-pills" aria-label="Main">
+            <a class="nav-pill @Active("Account", "Login")" title="Log in" asp-area="" asp-controller="Account" asp-action="Login"><span class="nav-ico">@Icons.Svg("login")</span><span class="nav-label">Log in</span></a>
+            <a class="nav-pill @Active("Account", "Register")" title="Register" asp-area="" asp-controller="Account" asp-action="Register"><span class="nav-ico">@Icons.Svg("user-plus")</span><span class="nav-label">Register</span></a>
+        </nav>
+    </div>
+</header>
