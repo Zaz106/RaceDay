@@ -1,0 +1,32 @@
+@model LoginForm
+@{
+    ViewData["Title"] = "Log In";
+}
+<div class="auth-card">
+    <div class="page-head">
+        <div>
+            <h1>Log In</h1>
+            <p>Welcome back. Enter your details to continue.</p>
+        </div>
+    </div>
+    <div class="rd-card">
+        <div class="rd-card-body">
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly"></div>
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email address</label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" autofocus />
+                    <span asp-validation-for="Email" class="field-validation-error"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="field-validation-error"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100" data-busy="Logging in...">Log in</button>
+            </form>
+        </div>
+    </div>
+    <p class="mt-3 text-center muted">New to RaceDay? <a asp-action="Register">Create an account</a></p>
+</div>
