@@ -6,11 +6,14 @@ using RaceDay.Api.Auth;
 using RaceDay.Api.Data;
 using RaceDay.Api.Infrastructure;
 using RaceDay.Api.Models;
+using RaceDay.Api.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddDbContext<RaceDayDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("RaceDay")));
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.Configure<AzureStorageOptions>(builder.Configuration.GetSection("AzureStorage"));
+builder.Services.AddSingleton<IImageStorage, AzureBlobImageStorage>();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -29,8 +32,8 @@ builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
-    options.SwaggerDoc("v1", new OpenApiInfo { Title = "RaceDay Part 2 API", Version = "v1",
-        Description = "The 22 endpoints from the Part 1 plan. Register then login here; the browser retains the HttpOnly session cookie. Logout before switching roles. Dates are UTC; event types: 1 Run, 2 Walk, 3 Cycle." });
+    options.SwaggerDoc("v1", new OpenApiInfo { Title = "RaceDay API", Version = "v1",
+        Description = "The 22 endpoints from the Part 1 plan plus 3 Part 3 additions (event banner upload, profile picture upload, organiser events summary). Register then login here; the browser retains the HttpOnly session cookie. Logout before switching roles. Dates are UTC; event types: 1 Run, 2 Walk, 3 Cycle." });
     options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, "RaceDay.Api.xml"));
     options.OperationFilter<SwaggerResponses>();
     options.MapType<TimeSpan>(() => new OpenApiSchema { Type = "string", Example = new Microsoft.OpenApi.Any.OpenApiString("00:45:12") });
