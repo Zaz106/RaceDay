@@ -106,9 +106,9 @@ Demo accounts (all use the password above):
 | Role | Email |
 |---|---|
 | Organiser | `themba.nkosi@raceday.co.za`, `anja.vdm@raceday.co.za` |
-| Participant | `sipho.dlamini@gmail.com`, `kayla.botha@gmail.com` |
+| Participant | `sipho.dlamini@gmail.com`, `kayla.botha@gmail.com`, plus `lerato.mokoena`, `pieter.joubert`, `ayesha.patel`, `thabo.molefe`, `nomvula.khumalo` and `ruan.steyn` (all `@gmail.com`) |
 
-The seed dates are relative to the day you run it. It includes upcoming and finished events; Confirmed, Pending and Cancelled entries; and one finished event without results (Umhlanga 10K, organiser Anja), so you can show results entry live. The seeder refuses to run against a database that already has users. To start again with fresh dates (this deletes all data in `RaceDayPart2Db`), stop the API and run `dotnet ef database drop --project Part2/RaceDay.Api --force`, then repeat steps 1 and 2.
+The seed dates are relative to the day you run it. It creates 12 events (7 upcoming, 5 finished) with 42 Confirmed, Pending and Cancelled entries and 18 published results. A few events are set up for live demonstrations: Umhlanga 10K (Anja) has finished without results so you can capture them, Ballito Coastal 15K (Anja) has no categories yet, and Sandton Spring Walk (Themba) has no entries so it can be deleted. Sipho has four past results, including "47th of 312 finishers". The seeder refuses to run against a database that already has users. To start again with fresh dates (this deletes all data in `RaceDayPart2Db`), stop the API and run `dotnet ef database drop --project Part2/RaceDay.Api --force`, then repeat steps 1 and 2.
 
 ### 3. Run the API and the web app
 
