@@ -1,0 +1,59 @@
+@model OrganiserEnrolmentsViewModel
+@{
+    ViewData["Title"] = "Enrolments";
+}
+@if (Model.Event is null)
+{
+    <partial name="_EventPicker" model="Model.Picker" />
+    return;
+}
+@{
+    var ev = Model.Event;
+    var finished = Display.IsPast(ev.EventDate);
+}
+<div class="page-head">
+    <div>
+        <h1>Enrolments</h1>
+        <p>@ev.Name, @Display.Date(ev.EventDate) at @ev.Location.</p>
+    </div>
+    <partial name="_EventSwitch" model="Model.Picker" />
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-4"><div class="stat"><div class="eyebrow">Confirmed</div><div class="stat-value">@Model.Confirmed</div></div></div>
+    <div class="col-4"><div class="stat"><div class="eyebrow">Pending</div><div class="stat-value">@Model.Pending</div></div></div>
+    <div class="col-4"><div class="stat"><div class="eyebrow">Cancelled</div><div class="stat-value">@Model.Cancelled</div></div></div>
+</div>
+
+<div class="rd-card">
+    <div class="rd-card-head">
+        <h2 class="h4">Participants</h2>
+        @if (finished)
+        {
+            <a class="btn btn-primary btn-sm" asp-controller="Results" asp-action="Index" asp-route-eventId="@ev.EventId">Capture results</a>
+        }
+    </div>
+    @if (Model.Enrolments.Count == 0)
+    {
+        <div class="empty"><h3>No One Has Entered Yet</h3><p class="mb-0">Entries will appear here as soon as participants enrol.</p></div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="rd-table">
+                <thead><tr><th>Participant</th><th>Category</th><th>Entered</th><th>Status</th></tr></thead>
+                <tbody>
+                    @foreach (var e in Model.Enrolments)
+                    {
+                        <tr>
+                            <td><strong>@e.ParticipantName</strong></td>
+                            <td>@e.CategoryName</td>
+                            <td class="nowrap">@Display.Date(e.EnrolmentDate)</td>
+                            <td><partial name="_StatusBadge" model="e.Status" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
