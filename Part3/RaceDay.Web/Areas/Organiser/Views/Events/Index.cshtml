@@ -1,0 +1,76 @@
+@model EventListViewModel
+@{
+    ViewData["Title"] = "Events";
+}
+<div class="page-head">
+    <div>
+        <h1>Events</h1>
+        <p>Create, edit and remove the events you organise.</p>
+    </div>
+    <div class="head-actions">
+        <div class="head-stat">
+            <div class="head-stat-top"><span class="head-stat-value">@Model.Events.Count</span><span class="trend">@Icons.Svg("arrow-up-right")</span></div>
+            <div class="head-stat-label">Events created</div>
+        </div>
+        <a class="btn btn-primary ms-4" asp-action="Create">Create event</a>
+    </div>
+</div>
+
+@if (Model.Events.Count == 0)
+{
+    <div class="rd-card empty">
+        <h3>No Events Yet</h3>
+        <p>Your events will be listed here once you create them.</p>
+        <a class="btn btn-primary" asp-action="Create">Create event</a>
+    </div>
+}
+else
+{
+    <div class="rd-card">
+        <div class="table-wrap">
+            <table class="rd-table">
+                <thead>
+                    <tr><th>Event</th><th>Date</th><th>Type</th><th>Distance</th><th class="text-end">Entries</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var ev in Model.Events)
+                    {
+                        <tr>
+                            <td>
+                                <div class="event-cell">
+                                    <div class="event-banner event-banner-thumb">
+                                        @if (!string.IsNullOrEmpty(ev.BannerImageUrl))
+                                        {
+                                            <img src="@ev.BannerImageUrl" alt="Banner for @ev.Name" loading="lazy" />
+                                        }
+                                        else
+                                        {
+                                            <span class="event-banner-label">@ev.EventType</span>
+                                        }
+                                    </div>
+                                    <div>
+                                        <strong>@ev.Name</strong>
+                                        <div class="muted small">@ev.Location</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="nowrap">@Display.DateTimeText(ev.EventDate)</td>
+                            <td><span class="chip">@ev.EventType</span></td>
+                            <td class="num">@Display.Distance(ev.DistanceKm)</td>
+                            <td class="text-end num">@ev.EnrolmentCount</td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-outline-secondary btn-sm" asp-action="Edit" asp-route-id="@ev.EventId">Edit</a>
+                                    <a class="btn btn-outline-secondary btn-sm" asp-controller="Categories" asp-action="Index" asp-route-eventId="@ev.EventId">Categories</a>
+                                    <form asp-action="Delete" asp-route-id="@ev.EventId" method="post">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" data-confirm="Delete &quot;@ev.Name&quot;? This cannot be undone.">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
