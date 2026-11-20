@@ -148,8 +148,7 @@ Until a connection string is configured, the upload endpoints answer `503` and t
 
 ### Step 2 - Copy the connection string
 
-1. In the storage account, open **Security + networking → Access keys**.
-2. Next to **key1 → Connection string**, click **Show**, then the copy icon. The string starts with `DefaultEndpointsProtocol=https;AccountName=...`.
+**Part 2 walkthrough (unlisted YouTube link):** https://youtu.be/Lt9aHmDD1o8?si=iKeBp5-PG9MJ0SIz
 
 ### Step 3 - Give it to the API (never commit it)
 
