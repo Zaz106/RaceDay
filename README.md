@@ -2,6 +2,8 @@
 
 RaceDay is a full-stack event management platform for the South African road running, walking and cycling community. Organisers create events, define categories, view entries and publish results. Participants browse upcoming events, enter in a category of their choice and track their personal race history.
 
+![RaceDay landing page](docs/screenshots/application.png)
+
 The project was built in three parts (PROG6212 POE), each building on the last:
 
 | Part | What it delivers | Where it lives |
@@ -16,7 +18,7 @@ The project was built in three parts (PROG6212 POE), each building on the last:
 |---|---|---|
 | 1 | <https://youtu.be/LJF7LCmvjg0> | [screenshot](docs/screenshots/ci-cd.png) |
 | 2 | <https://youtu.be/Lt9aHmDD1o8?si=ZE8MaIeNbR19BLGL> | [screenshot](docs/screenshots/ci-cd-part2.png) |
-| 3 | _add link here_ | [screenshot](docs/screenshots/ci-cd-part3.png) |
+| 3 | <https://youtu.be/jVLSjeE_FDk> | [screenshot](docs/screenshots/ci-cd-part3.png) |
 
 ## Roles
 
